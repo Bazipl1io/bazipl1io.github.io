@@ -4,6 +4,7 @@ import AppManager from './AppManager'
 import Dock from './Dock'
 import Icon from './Icon'
 import SystemBar from './SystemBar'
+import { useLanguage } from '../i18n'
 
 type Props = {
   isOpen: boolean
@@ -15,6 +16,7 @@ type Props = {
 
 export default function Tablet(props: Props) {
   const [isClosing, setIsClosing] = useState(false)
+  const { t } = useLanguage()
   const closeTimer = useRef<number | null>(null)
   const isVisualOpen = props.isOpen && !isClosing
 
@@ -34,7 +36,7 @@ export default function Tablet(props: Props) {
   return (
     <section
       className={`tablet-wrap ${isVisualOpen ? 'active' : ''}`}
-      aria-label={props.isOpen ? 'Планшет открыт' : 'Нажмите, чтобы открыть планшет'}
+      aria-label={props.isOpen ? t.tabletOpen : t.tabletOpenButton}
     >
       <div
         className={`tablet-button ${isVisualOpen ? 'open' : ''} ${isClosing ? 'closing' : ''}`}
@@ -47,7 +49,7 @@ export default function Tablet(props: Props) {
         }}
         role={props.isOpen ? undefined : 'button'}
         tabIndex={props.isOpen ? undefined : 0}
-        aria-label={props.isOpen ? 'Планшет открыт' : 'Включить планшет'}
+        aria-label={props.isOpen ? t.tabletOpen : t.tabletOpenButton}
         aria-expanded={props.isOpen}
       >
         <span className={`tablet-body ${isVisualOpen ? 'open' : 'closed'}`}>

@@ -8,6 +8,8 @@ export type Contact = {
   glyph: string
 }
 
+import type { Language } from '../i18n'
+
 export const profile = {
   name: 'Nazar Shvets',
   status: 'Online',
@@ -25,3 +27,45 @@ export const contacts: Contact[] = [
   { id: 'twitch', name: 'Twitch', handle: 'twitch.tv/bazipl1', href: 'https://www.twitch.tv/bazipl1', copyValue: 'https://www.twitch.tv/bazipl1', color: '#9146ff', glyph: 'TV' },
   { id: 'youtube', name: 'YouTube', handle: '@bazipl1', href: 'https://www.youtube.com/@bazipl1', copyValue: 'https://www.youtube.com/@bazipl1', color: '#ff0033', glyph: 'YT' },
 ]
+
+export const profileByLanguage: Record<Language, {
+  status: string
+  location: { label: string; href: string }
+}> = {
+  uk: {
+    status: 'Онлайн',
+    location: {
+      label: 'Україна · Харків',
+      href: 'https://www.google.com/maps/search/?api=1&query=Kharkiv%2C%20Ukraine',
+    },
+  },
+  en: {
+    status: 'Online',
+    location: {
+      label: 'Ukraine · Kharkiv',
+      href: 'https://www.google.com/maps/search/?api=1&query=Kharkiv%2C%20Ukraine',
+    },
+  },
+  ru: {
+    status: 'Онлайн',
+    location: {
+      label: 'Украина · Харьков',
+      href: 'https://www.google.com/maps/search/?api=1&query=Kharkiv%2C%20Ukraine',
+    },
+  },
+}
+
+export const contactsByLanguage: Record<Language, Record<string, string>> = {
+  uk: {
+    'telegram-channel': 'Канал',
+    'telegram-work': 'Telegram для роботи',
+  },
+  en: {
+    'telegram-channel': 'Channel',
+    'telegram-work': 'Telegram for work',
+  },
+  ru: {
+    'telegram-channel': 'Канал',
+    'telegram-work': 'Telegram для работы',
+  },
+}

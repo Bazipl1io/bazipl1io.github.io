@@ -2,6 +2,7 @@ import type { AppId } from '../config/apps'
 import HomeScreen from './HomeScreen'
 import StackPage from './StackPage'
 import StreamsPage from './StreamsPage'
+import { useLanguage } from '../i18n'
 
 type Props = {
   activeApp: AppId
@@ -21,6 +22,7 @@ const demoContent: Record<Exclude<AppId, 'home' | 'settings' | 'skills' | 'socia
 }
 
 export default function AppManager({ activeApp }: Props) {
+  const { language, t, setLanguage } = useLanguage()
   if (activeApp === 'home') return <HomeScreen />
   if (activeApp === 'skills') return <StackPage />
   if (activeApp === 'social') return <StreamsPage />
@@ -29,16 +31,35 @@ export default function AppManager({ activeApp }: Props) {
     return (
       <section className="app-page settings-page">
         <div className="section-heading">
-          <span>System</span>
-          <h1>Settings</h1>
+          <span>{t.system}</span>
+          <h1>{t.settings}</h1>
         </div>
         <div className="settings-list">
-          {['Dark appearance', 'Notifications', 'Privacy', 'System language'].map((label, index) => (
+          {[
+            t.darkAppearance,
+            t.notifications,
+            t.privacy,
+          ].map((label, index) => (
             <div className="setting-row" key={label}>
               <span>{label}</span>
               <button type="button" className={index === 0 ? 'toggle active' : 'toggle'} aria-label={label}><i /></button>
             </div>
           ))}
+          <div className="setting-row language-setting">
+            <span>{t.systemLanguage}</span>
+            <div className="language-setting-buttons">
+              {([['uk', 'UA'], ['en', 'EN'], ['ru', 'RU']] as const).map(([code, label]) => (
+                <button
+                  type="button"
+                  key={code}
+                  className={language === code ? 'language-chip active' : 'language-chip'}
+                  onClick={() => setLanguage(code)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     )

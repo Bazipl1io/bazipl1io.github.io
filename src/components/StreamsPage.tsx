@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from 'react'
 import { friendChannels, twitchChannel } from '../config/streams'
 import Icon from './Icon'
+import { useLanguage } from '../i18n'
 
 type StreamStatus = 'checking' | 'online' | 'offline' | 'error'
 type TwitchChannel = {
@@ -31,14 +32,14 @@ declare global {
   }
 }
 
-const statusLabels: Record<StreamStatus, string> = {
-  checking: 'Перевіряємо ефір',
-  online: 'У прямому ефірі',
-  offline: 'Офлайн',
-  error: 'Статус недоступний',
-}
-
 function TwitchStreamWindow({ channel, featured = false }: { channel: TwitchChannel; featured?: boolean }) {
+  const { t } = useLanguage()
+  const statusLabels: Record<StreamStatus, string> = {
+    checking: t.statusChecking,
+    online: t.statusOnline,
+    offline: t.statusOffline,
+    error: t.statusError,
+  }
   const generatedId = useId()
   const playerId = `twitch-player-${generatedId.replace(/:/g, '')}`
   const [status, setStatus] = useState<StreamStatus>('checking')
@@ -66,7 +67,7 @@ function TwitchStreamWindow({ channel, featured = false }: { channel: TwitchChan
     const initializePlayer = () => {
       const twitch = window.Twitch
       if (!twitch || cancelled) {
-        if (!cancelled) fail('Не вдалося ініціалізувати Twitch-плеєр.')
+        if (!cancelled) fail(t.initError)
         return
       }
 
@@ -87,7 +88,7 @@ function TwitchStreamWindow({ channel, featured = false }: { channel: TwitchChan
           if (readyTimeout !== undefined) window.clearTimeout(readyTimeout)
           statusTimeout = window.setTimeout(() => {
             if (!cancelled && !statusReceived) {
-              fail('Не вдалося отримати статус трансляції від Twitch.')
+              fail(t.statusErrorText)
             }
           }, 6000)
         })
@@ -106,11 +107,11 @@ function TwitchStreamWindow({ channel, featured = false }: { channel: TwitchChan
 
         readyTimeout = window.setTimeout(() => {
           if (!cancelled && !playerReady) {
-            fail('Twitch-плеєр не відповів. Перевірте доступ до каналу напряму.')
+            fail(t.noPlayerResponse)
           }
         }, 12_000)
       } catch {
-        fail('Не вдалося створити Twitch-плеєр.')
+        fail(t.createPlayerError)
       }
     }
 
@@ -120,7 +121,7 @@ function TwitchStreamWindow({ channel, featured = false }: { channel: TwitchChan
     }
     const onScriptError = () => {
       if (script) script.dataset.failed = 'true'
-      fail('Не вдалося завантажити Twitch-плеєр.')
+      fail(t.loadPlayerError)
     }
 
     if (script?.dataset.failed === 'true') {
@@ -154,7 +155,15 @@ function TwitchStreamWindow({ channel, featured = false }: { channel: TwitchChan
       script?.removeEventListener('load', onScriptLoad)
       script?.removeEventListener('error', onScriptError)
     }
-  }, [channel.name, playerId])
+  }, [
+    channel.name,
+    playerId,
+    t.initError,
+    t.statusErrorText,
+    t.noPlayerResponse,
+    t.createPlayerError,
+    t.loadPlayerError,
+  ])
 
   return (
     <section className={`stream-window ${featured ? 'stream-window-featured' : 'stream-window-compact'}`} aria-label={`Twitch канал ${channel.name}`}>
@@ -174,10 +183,10 @@ function TwitchStreamWindow({ channel, featured = false }: { channel: TwitchChan
             <i />
             <span>
               {status === 'offline'
-                ? 'Трансляція зараз офлайн'
+                ? t.offlineText
                 : status === 'error'
-                  ? 'Плеєр Twitch недоступний'
-                  : 'Підключаємо Twitch-плеєр'}
+                  ? t.playerUnavailable
+                  : t.connecting}
             </span>
           </div>
         )}
@@ -185,15 +194,15 @@ function TwitchStreamWindow({ channel, featured = false }: { channel: TwitchChan
       <div className="stream-window-footer">
         <span>
           {status === 'online'
-            ? 'Трансляція вже йде.'
+            ? t.liveText
             : status === 'offline'
-              ? 'Канал зараз офлайн.'
+              ? t.offlineChannelText
               : status === 'error'
                 ? errorMessage
-                : 'Перевіряємо статус каналу.'}
+                : t.checkingText}
         </span>
         <a href={channel.url} target="_blank" rel="noreferrer">
-          {featured ? 'Відкрити Twitch' : 'Дивитися'}
+          {featured ? t.openTwitch : t.watch}
         </a>
       </div>
     </section>
@@ -201,15 +210,16 @@ function TwitchStreamWindow({ channel, featured = false }: { channel: TwitchChan
 }
 
 export default function StreamsPage() {
+  const { t } = useLanguage()
   return (
     <section className="app-page stream-page">
       <header className="stream-page-header">
         <div>
-          <span className="stream-eyebrow">Twitch channel</span>
-          <h1>Streams</h1>
+          <span className="stream-eyebrow">{t.twitchChannel}</span>
+          <h1>{t.streams}</h1>
         </div>
         <a className="stream-external-link" href={twitchChannel.url} target="_blank" rel="noreferrer">
-          Відкрити канал <Icon name="external" size={15} />
+          {t.openChannel} <Icon name="external" size={15} />
         </a>
       </header>
 
@@ -217,8 +227,8 @@ export default function StreamsPage() {
 
       <section className="friend-streams" aria-labelledby="friend-streams-title">
         <div className="friend-streams-heading">
-          <h2 id="friend-streams-title">Стріми друзів</h2>
-          <span>Канали Twitch</span>
+          <h2 id="friend-streams-title">{t.friendStreams}</h2>
+          <span>{t.twitchChannels}</span>
         </div>
         <div className="friend-stream-grid">
           {friendChannels.map((channel) => (
