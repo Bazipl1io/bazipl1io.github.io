@@ -28,17 +28,12 @@ export default function SystemBar({ onClose }: Props) {
       <button className="back-control" type="button" onClick={onClose} aria-label={t.tabletClose}>
         <Icon name="back" size={15} />
       </button>
-      <div
+      <button
+        type="button"
         className="system-status"
-        role="button"
-        tabIndex={0}
         onClick={() => setQuickOpen((value) => !value)}
-        onKeyDown={(event) => {
-          if (event.key === 'Enter' || event.key === ' ') {
-            event.preventDefault()
-            setQuickOpen((value) => !value)
-          }
-        }}
+        aria-expanded={quickOpen}
+        aria-label={`${time}, ${date}, ${t.systemLanguage}: ${languageLabel}`}
       >
         <span>{time}</span>
         <span className="status-date">{date}</span>
@@ -46,7 +41,7 @@ export default function SystemBar({ onClose }: Props) {
         <Icon name="wifi" size={15} />
         <Icon name="battery" size={16} />
         <Icon name="bell" size={14} />
-      </div>
+      </button>
 
       {quickOpen && (
         <div className="quick-panel">

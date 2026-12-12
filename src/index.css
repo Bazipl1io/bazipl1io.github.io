@@ -65,12 +65,11 @@
   border-radius: 16px;
   color: #eee8f0;
   background: rgba(255,255,255,.045);
-  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+  transition: background 180ms ease, border-color 180ms ease;
 }
 .language-option strong { font-size: 28px; }
 .language-option span { color: #bcb3bf; font-size: 13px; }
 .language-option:hover {
-  transform: translateY(-4px);
   border-color: rgba(255,255,255,.24);
   background: rgba(159,129,164,.18);
 }
@@ -194,13 +193,12 @@ button { cursor: pointer; }
 }
 .tablet-button:focus-visible { outline: 2px solid rgba(210,226,239,.8); outline-offset: 10px; }
 .tablet-button:hover {
-  transform: perspective(1500px) rotateX(27deg) rotateY(0deg) rotateZ(0deg) translateY(-5px);
   filter: drop-shadow(0 31px 20px rgba(18,10,6,.52));
 }
 .tablet-button.open,
 .tablet-button.open:hover {
   width: min(1400px, calc(100vw - 40px), calc((100vh - 48px) * 1.52));
-  transform: perspective(1500px) rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateY(-12px) translateZ(70px);
+  transform: translateY(-12px);
   filter: drop-shadow(0 54px 38px rgba(0,0,0,.4));
   cursor: default;
 }
@@ -458,6 +456,7 @@ button { cursor: pointer; }
   backdrop-filter: blur(14px) saturate(120%);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
   border-bottom: 1px solid rgba(255,255,255,.075);
+  pointer-events: none;
 }
 .back-control {
   display: grid;
@@ -471,8 +470,10 @@ button { cursor: pointer; }
   background: rgba(112,67,99,.28);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  pointer-events: auto;
 }
 .system-status {
+  appearance: none;
   height: 30px;
   display: flex;
   align-items: center;
@@ -482,7 +483,11 @@ button { cursor: pointer; }
   letter-spacing: .02em;
   cursor: pointer;
   border-radius: 8px;
+  border: 0;
   padding: 0 8px;
+  background: transparent;
+  font: inherit;
+  pointer-events: auto;
 }
 .system-status:hover { background: rgba(173,117,155,.16); }
 .status-date { color: #aaa1b0; margin-right: 4px; }
@@ -513,11 +518,12 @@ button { cursor: pointer; }
   padding: 8px;
   border: 1px solid rgba(255,255,255,.12);
   border-radius: 9px;
-  background: rgba(35,27,40,.64);
+  background: rgba(27,22,32,.92);
   backdrop-filter: blur(22px) saturate(135%);
   -webkit-backdrop-filter: blur(22px) saturate(135%);
   box-shadow: 0 8px 22px rgba(5,3,7,.16), inset 0 1px 0 rgba(255,255,255,.07);
   animation: panel-in 180ms ease both;
+  pointer-events: auto;
 }
 .quick-item {
   height: 72px;
@@ -561,12 +567,12 @@ button { cursor: pointer; }
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .06em;
-  transition: 180ms ease;
+  transition: color 180ms ease, border-color 180ms ease, background 180ms ease;
 }
 .quick-language-option:hover {
   color: #fff;
   border-color: rgba(255,255,255,.21);
-  transform: translateY(-1px);
+  background: rgba(144,105,143,.2);
 }
 .quick-language-option.active {
   color: #fff;
@@ -755,7 +761,7 @@ button { cursor: pointer; }
   display: block;
   color: #d9dbe1;
   background: transparent;
-  transition: color 180ms ease, transform 180ms ease;
+  transition: color 180ms ease;
 }
 .dock-icon::before,
 .dock-icon::after {
@@ -862,13 +868,12 @@ button { cursor: pointer; }
   height: 40px;
   object-fit: contain;
   filter: brightness(0) invert(.82);
-  transition: filter 180ms ease, transform 180ms ease;
+  transition: filter 180ms ease;
 }
 .dock-app:hover .dock-image {
   filter: brightness(0) invert(1);
-  transform: translateY(-1px);
 }
-.dock-app:hover .dock-icon { color: #fff; transform: translateY(-1px); }
+.dock-app:hover .dock-icon { color: #fff; }
 .active-dot {
   position: absolute;
   bottom: 0;
